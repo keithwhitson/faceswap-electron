@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Face Swap (Image)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 20px; }
+      .row { display: flex; gap: 16px; }
+      .col { flex: 1; }
+      .panel { border: 1px solid #ddd; border-radius: 12px; padding: 12px; }
+      img { max-width: 100%; border-radius: 12px; border: 1px solid #eee; }
+      button { padding: 10px 14px; border-radius: 10px; border: 1px solid #ccc; cursor: pointer; }
+      .actions { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+      .status { opacity: 0.8; }
+    </style>
+  </head>
+  <body>
+    <h2>Simple Face Swap (Images)</h2>
+    <div class="row">
+      <div class="col panel">
+        <h3>Source (face to copy)</h3>
+        <input id="sourceFile" type="file" accept="image/*" />
+        <div style="margin-top:10px;">
+          <img id="sourcePreview" />
+        </div>
+      </div>
+
+      <div class="col panel">
+        <h3>Target (face to replace)</h3>
+        <input id="targetFile" type="file" accept="image/*" />
+        <div style="margin-top:10px;">
+          <img id="targetPreview" />
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="swapBtn">Swap</button>
+      <button id="downloadBtn" disabled>Download result</button>
+      <span class="status" id="status"></span>
+    </div>
+
+    <div class="panel" style="margin-top: 16px;">
+      <h3>Result</h3>
+      <img id="resultPreview" />
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

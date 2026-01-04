@@ -1,0 +1,15 @@
+{
+    "name": "faceswap-electron",
+    "version": "0.1.0",
+    "main": "electron/main.js",
+    "scripts": {
+      "dev": "concurrently \"npm:dev:backend\" \"npm:dev:electron\"",
+      "dev:backend": "python -m uvicorn backend.api:app --host 127.0.0.1 --port 4815 --reload",
+      "dev:electron": "wait-on http://127.0.0.1:4815/health && electron ."
+    },
+    "devDependencies": {
+      "concurrently": "^9.0.0",
+      "electron": "^31.0.0",
+      "wait-on": "^8.0.0"
+    }
+  }
